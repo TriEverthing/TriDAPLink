@@ -1,0 +1,47 @@
+common:
+    target:
+        - Cortex-M4
+    core:
+        - Cortex-M4
+    macros:
+        - INTERFACE_PY32F403XXD
+        - PY32F403xD
+        - DAPLINK_HIC_ID=0x9796990A  # DAPLINK_HIC_ID_PY32F403XXD
+        - __packed=__packed          # Prevent redefinition of __packed with ARMCC
+        - DAPLINK_NO_ASSERT_FILENAMES
+        - OS_CLOCK=144000000         #144MHz
+    includes:
+        - ../DAPLink-PY32F403/source/hic_hal/py32/py32f403
+        - ../DAPLink-PY32F403/source/hic_hal/py32/py32f403/cmsis
+    sources:
+        hic_hal:
+            - ../DAPLink-PY32F403/source/hic_hal/py32/py32f403
+            - ../DAPLink-PY32F403/source/hic_hal/py32/py32f403/cmsis
+
+tool_specific:
+    uvision:
+        misc:
+            ld_flags:
+                - --predefine="-I../DAPLink-PY32F403/source/hic_hal/py32/py32f403"
+        sources:
+            hic_hal:
+                - ../DAPLink-PY32F403/source/hic_hal/py32/py32f403/armcc
+    armcc:
+        misc:
+            asm_flags:
+                - --no_unaligned_access
+            c_flags:
+                - --no_unaligned_access
+        sources:
+            hic_hal:
+                - ../DAPLink-PY32F403/source/hic_hal/py32/py32f403/armcc
+    armclang:
+        sources:
+            hic_hal:
+                - ../DAPLink-PY32F403/source/hic_hal/py32/py32f403/armcc
+    gcc_arm:
+        linker_file:
+            - ../DAPLink-PY32F403/source/hic_hal/py32/py32f403/gcc/py32f403xd.ld
+        sources:
+            hic_hal:
+                - ../DAPLink-PY32F403/source/hic_hal/py32/py32f403/gcc

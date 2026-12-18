@@ -1,0 +1,4 @@
+common:
+    sources:
+        board:
+            - ../DAPLink-PY32F403/source/board/py32f403xxx_bl.c

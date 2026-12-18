@@ -1,0 +1,6 @@
+common:
+    sources:
+        board:
+            - ../DAPLink-PY32F403/source/board/py32f403xxd.c
+        family:
+            - ../DAPLink-PY32F403/source/family/puyasemi/py32f403xxd/target.c
