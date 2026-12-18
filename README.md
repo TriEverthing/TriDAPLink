@@ -12,8 +12,9 @@
 HC32-DAPLink/
 ├── Software/
 │   └── EmbedSoftware/
-│       └── DAPLink/        # ARMmbed_DAPLink源码
-│       └── DAPLink-HC32/   # HC32F460移植源文件，EIDE项目
+│       └── DAPLink/            # ARMmbed_DAPLink源码
+│       └── DAPLink-HC32/       # HC32F460移植源文件，EIDE项目
+│       └── DAPLink-PY32F403/   # PY32F403移植源文件，EIDE项目
 ├── Hardware/
 │   ├── Boardview/          # Boardview文件
 │   └── Production/         # 制造输出文件
@@ -70,6 +71,22 @@ hc32f460xe_if:
     - records/usb/usb-hid.yaml
     - ../DAPLink-HC32/records/hic_hal/hc32f460xe.yaml
     - ../DAPLink-HC32/records/board/hc32f460je.yaml
+```
+
+&emsp;&emsp;PY32F403项目增加下面内容：
+
+``` yaml
+py32f403xxx_bl:
+    - *module_bl
+    - ../DAPLink-PY32F403/records/hic_hal/py32f403xxd.yaml
+    - ../DAPLink-PY32F403/records/board/py32f403xxx_bl.yaml
+
+py32f403xxx_if:
+    - *module_if
+    - records/rtos/rtos-cm4.yaml
+    - records/usb/usb-hid.yaml
+    - ../DAPLink-PY32F403/records/hic_hal/py32f403xxd.yaml
+    - ../DAPLink-PY32F403/records/board/py32f403xxx.yaml
 ```
 
 &emsp;&emsp;修改DAPLink/source/hic_hal/device.h文件：
