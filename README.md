@@ -2,6 +2,8 @@
 
 &emsp;&emsp;本项目基于官方DAPLink，将DAPLink移植到了HC32F460的芯片上。DAPLink项目本身就有自带了一个USB协议栈，为了减少工作量没有选择第三方USB协议栈，直接使用原生USB协议栈。HC32F460的USB IP是DWC2，项目可以为其他需要移植到DWC2的开发者提供参考。
 
+&emsp;&emsp;2026-12-18移植到PY32F403C1DT芯片上，PY32F403C1DT并不完全兼容更新硬件设计，在36Pin上增加了跳线电阻。这可芯片比F103性能强，接近F460但是成本低了不少。
+
 ![PCB 3d图](./Images/DAPLink-HC32F460JETA-1v0.png)
 
 # 项目结构
