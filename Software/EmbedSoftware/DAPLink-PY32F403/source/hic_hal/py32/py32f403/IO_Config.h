@@ -27,7 +27,7 @@
 #include "daplink.h"
 
 
-COMPILER_ASSERT(DAPLINK_HIC_ID == 0x9796990A);
+COMPILER_ASSERT(DAPLINK_HIC_ID == 0x97960403);
 
 
 //Connected LED

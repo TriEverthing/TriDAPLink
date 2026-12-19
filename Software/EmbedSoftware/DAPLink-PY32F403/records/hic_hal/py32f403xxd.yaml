@@ -6,7 +6,7 @@ common:
     macros:
         - INTERFACE_PY32F403XXD
         - PY32F403xD
-        - DAPLINK_HIC_ID=0x9796990A  # DAPLINK_HIC_ID_PY32F403XXD
+        - DAPLINK_HIC_ID=0x97960403  # DAPLINK_HIC_ID_PY32F403XXD
         - __packed=__packed          # Prevent redefinition of __packed with ARMCC
         - DAPLINK_NO_ASSERT_FILENAMES
         - OS_CLOCK=144000000         #144MHz
