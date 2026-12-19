@@ -224,7 +224,7 @@ __STATIC_INLINE void PORT_JTAG_SETUP(void)
      * set as input direction. */
     // Set RESET HIGH
     POx = &POSR_REG(nRESET_PIN_PORT);
-    SET_REG_BIT(*POx, (GPIO_REG_TYPE)nRESET_PIN_PORT);
+    SET_REG_BIT(*POx, (GPIO_REG_TYPE)nRESET_PIN);
     pin_out_od_init(nRESET_PIN_PORT, nRESET_PIN_Bit);//TODO - fix reset logic
 #else
     /* FET drive logic (for special board like as blueninja)
@@ -233,7 +233,7 @@ __STATIC_INLINE void PORT_JTAG_SETUP(void)
      * Low level indicates that reset signal is deasserted. */
     // Set RESET HIGH
     POx = &POSR_REG(nRESET_PIN_PORT);
-    SET_REG_BIT(*POx, (GPIO_REG_TYPE)nRESET_PIN_PORT);
+    SET_REG_BIT(*POx, (GPIO_REG_TYPE)nRESET_PIN);
     pin_out_out_init(nRESET_PIN_PORT, nRESET_PIN_Bit);//TODO - fix reset logic
 
 #endif
@@ -384,10 +384,10 @@ __STATIC_FORCEINLINE void PIN_SWDIO_OUT(uint32_t bit)
     volatile GPIO_REG_TYPE *POx;
     if (bit & 1) {
         POx = &POSR_REG(SWDIO_OUT_PIN_PORT);
-        SET_REG_BIT(*POx, (GPIO_REG_TYPE)SWDIO_OUT_PIN);
+        WRITE_REG16(*POx, SWDIO_OUT_PIN);
     } else {
         POx = &PORR_REG(SWDIO_OUT_PIN_PORT);
-        SET_REG_BIT(*POx, (GPIO_REG_TYPE)SWDIO_OUT_PIN);        
+        WRITE_REG16(*POx, SWDIO_OUT_PIN);        
     }
 }
 
@@ -642,7 +642,7 @@ __STATIC_INLINE void DAP_SETUP(void)
 
     pin_out_od_init(nRESET_PIN_PORT, nRESET_PIN_Bit);
     POx = &POSR_REG(nRESET_PIN_PORT);
-    SET_REG_BIT(*POx, (GPIO_REG_TYPE)nRESET_PIN_PORT);
+    SET_REG_BIT(*POx, (GPIO_REG_TYPE)nRESET_PIN);
 
     pin_out_init(CONNECTED_LED_PORT, CONNECTED_LED_PIN_Bit);
     POx = &POSR_REG(CONNECTED_LED_PORT);
