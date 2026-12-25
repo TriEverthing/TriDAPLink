@@ -1,0 +1,4 @@
+common:
+    sources:
+        board:
+            - ../DAPLink-N32G452/source/board/n32g452xc_bl.c

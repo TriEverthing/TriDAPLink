@@ -1,0 +1,47 @@
+common:
+    target:
+        - Cortex-M4
+    core:
+        - Cortex-M4
+    macros:
+        - INTERFACE_N32G452XC
+        - N32G452xC
+        - DAPLINK_HIC_ID=0x97960452  # DAPLINK_HIC_ID_N32G452XC
+        - __packed=__packed          # Prevent redefinition of __packed with ARMCC
+        - DAPLINK_NO_ASSERT_FILENAMES
+        - OS_CLOCK=144000000         #144MHz
+    includes:
+        - ../DAPLink-N32G452/source/hic_hal/n32/n32g452
+        - ../DAPLink-N32G452/source/hic_hal/n32/n32g452/cmsis
+    sources:
+        hic_hal:
+            - ../DAPLink-N32G452/source/hic_hal/n32/n32g452
+            - ../DAPLink-N32G452/source/hic_hal/n32/n32g452/cmsis
+
+tool_specific:
+    uvision:
+        misc:
+            ld_flags:
+                - --predefine="-I../DAPLink-N32G452/source/hic_hal/n32/n32g452"
+        sources:
+            hic_hal:
+                - ../DAPLink-N32G452/source/hic_hal/n32/n32g452/armcc
+    armcc:
+        misc:
+            asm_flags:
+                - --no_unaligned_access
+            c_flags:
+                - --no_unaligned_access
+        sources:
+            hic_hal:
+                - ../DAPLink-N32G452/source/hic_hal/n32/n32g452/armcc
+    armclang:
+        sources:
+            hic_hal:
+                - ../DAPLink-N32G452/source/hic_hal/n32/n32g452/armcc
+    gcc_arm:
+        linker_file:
+            - ../DAPLink-N32G452/source/hic_hal/n32/n32g452/gcc/n32g45xc.ld
+        sources:
+            hic_hal:
+                - ../DAPLink-N32G452/source/hic_hal/n32/n32g452/gcc

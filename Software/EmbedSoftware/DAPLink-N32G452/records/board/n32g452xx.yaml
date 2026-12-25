@@ -1,0 +1,6 @@
+common:
+    sources:
+        board:
+            - ../DAPLink-N32G452/source/board/n32g452xc.c
+        family:
+            - ../DAPLink-N32G452/source/family/nationstech/n32g452xc/target.c
