@@ -6,7 +6,7 @@
 
 &emsp;&emsp;2026-12-18移植到PY32F403C1DT芯片上，PY32F403C1DT并不完全兼容更新硬件设计，在36Pin上增加了跳线电阻。这可芯片比F103性能强，接近F460但是成本低了不少。
 
-![PCB 3d图](./Images/DAPLink-HC32F460F460JETA-1v0.png)
+![PCB 3d图](./Images/DAPLink-HC32F460JETA-1v0.png)
 
 # 项目结构
 
