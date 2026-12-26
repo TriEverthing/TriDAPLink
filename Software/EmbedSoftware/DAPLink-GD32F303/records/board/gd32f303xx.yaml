@@ -1,0 +1,6 @@
+common:
+    sources:
+        board:
+            - ../DAPLink-GD32F303/source/board/gd32f303xc.c
+        family:
+            - ../DAPLink-GD32F303/source/family/gigadevice/gd32f303xc/target.c

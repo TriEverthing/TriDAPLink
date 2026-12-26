@@ -1,0 +1,4 @@
+common:
+    sources:
+        board:
+            - ../DAPLink-GD32F303/source/board/gd32f303xc_bl.c

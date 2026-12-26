@@ -11,21 +11,21 @@ common:
         - DAPLINK_NO_ASSERT_FILENAMES
         - OS_CLOCK=200000000         #200MHz
     includes:
-        - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460
-        - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/cmsis
+        - ../APLink-HC32F460/source/hic_hal/hc32/hc32f460
+        - ../APLink-HC32F460/source/hic_hal/hc32/hc32f460/cmsis
     sources:
         hic_hal:
-            - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460
-            - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/cmsis
+            - ../APLink-HC32F460/source/hic_hal/hc32/hc32f460
+            - ../APLink-HC32F460/source/hic_hal/hc32/hc32f460/cmsis
 
 tool_specific:
     uvision:
         misc:
             ld_flags:
-                - --predefine="-I../DAPLink-HC32/source/hic_hal/hc32/hc32f460"
+                - --predefine="-I../APLink-HC32F460/source/hic_hal/hc32/hc32f460"
         sources:
             hic_hal:
-                - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/armcc
+                - ../APLink-HC32F460/source/hic_hal/hc32/hc32f460/armcc
     armcc:
         misc:
             asm_flags:
@@ -34,14 +34,14 @@ tool_specific:
                 - --no_unaligned_access
         sources:
             hic_hal:
-                - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/armcc
+                - ../APLink-HC32F460/source/hic_hal/hc32/hc32f460/armcc
     armclang:
         sources:
             hic_hal:
-                - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/armcc
+                - ../APLink-HC32F460/source/hic_hal/hc32/hc32f460/armcc
     gcc_arm:
         linker_file:
-            - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/gcc/hc32f460xe.ld
+            - ../APLink-HC32F460/source/hic_hal/hc32/hc32f460/gcc/hc32f460xe.ld
         sources:
             hic_hal:
-                - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/gcc
+                - ../APLink-HC32F460/source/hic_hal/hc32/hc32f460/gcc

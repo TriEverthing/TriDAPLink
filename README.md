@@ -2,7 +2,7 @@
 
 &emsp;&emsp;本项目基于官方DAPLink，将DAPLink移植到了HC32F460的芯片上。DAPLink项目本身就有自带了一个USB协议栈，为了减少工作量没有选择第三方USB协议栈，直接使用原生USB协议栈。HC32F460的USB IP是DWC2，项目可以为其他需要移植到DWC2的开发者提供参考。
 
-&emsp;&emsp;增加N32G452芯片移植项目。
+&emsp;&emsp;增加N32G452和GD32F303芯片移植项目。
 
 &emsp;&emsp;2026-12-18移植到PY32F403C1DT芯片上，PY32F403C1DT并不完全兼容更新硬件设计，在36Pin上增加了跳线电阻。这可芯片比F103性能强，接近F460但是成本低了不少。
 
@@ -17,9 +17,10 @@ HC32-DAPLink/
 ├── Software/
 │   └── EmbedSoftware/
 │       └── DAPLink/            # ARMmbed_DAPLink源码
-│       └── DAPLink-HC32/       # HC32F460移植源文件，EIDE项目
+│       └── DAPLink-HC32F460/   # HC32F460移植源文件，EIDE项目
 │       └── DAPLink-PY32F403/   # PY32F403移植源文件，EIDE项目
 │       └── DAPLink-N32G452/    # N32G452移植源文件，EIDE项目
+│       └── DAPLink-GD32F303/   # GD32F303移植源文件，EIDE项目
 ├── Hardware/
 │   ├── Boardview/          # Boardview文件
 │   └── Production/         # 制造输出文件
@@ -37,20 +38,20 @@ HC32-DAPLink/
 
 &emsp;&emsp;下表给出两者配置上件情况
 
-| 序号 | 位号 | STM32版器件 | HC32版器件 | PY32版器件 | N32版器件 | 封装 | 备注 |
-|:--:|:--|:--|:--|:--|:--|:--|:--|
-| 1  | U1  | STM32F103CBTx | HC32F460JETA | PY32F403C1DT | N32G452CCL7 | LQFP-48 | 主控 |
-| 2  | Q1  | MMBT3906   | NC | NC | NC | SOT-23 | |
-| 3  | R6  | 1.5kohm,5% | NC | NC | NC | 0402   | |
-| 6  | R7  | 10kohm,5%  | NC | NC | NC | 0402   | |
-| 7  | R14 | 22ohm,5%   | NC | 22ohm,5%   | 22ohm,5%   | 0402   | |
-| 8  | R9  | 10kohm,5%  | NC | 10kohm,5%  | 10kohm,5%  | 0402   | BOOT0 |
-| 10 | R22 | NC | 10kohm,5%  | NC | NC | 0402   | BOOT0 |
-| 11 | R23 | NC | 68kohm,5%  | NC | NC | 0402   | |
-| 12 | R8  | NC | 33kohm,5%  | NC | NC | 0402   | |
-| 13 | R21 | NC | 22ohm,5%   | NC | NC | 0402   | |
-| 15 | Y1  | 8MHz | 8MHz | 24MHz | 8MHz | 3225   | |
-| 16 | R24 | 0ohm,5% | 0ohm,5%   | NC | 0ohm,5% | 0402   | |
+| 序号 | 位号 | STM32版器件 | HC32版器件 | PY32版器件 | N32版器件 | GD32版器件 | 封装 | 备注 |
+|:--:|:--|:--|:--|:--|:--|:--|:--|:--|
+| 1  | U1  | STM32F103CBTx | HC32F460JETA | PY32F403C1DT | N32G452CCL7 | GD32F303CCT6 | LQFP-48 | 主控 |
+| 2  | Q1  | MMBT3906   | NC | NC | NC | MMBT3906   | SOT-23 | |
+| 3  | R6  | 1.5kohm,5% | NC | NC | NC | 1.5kohm,5% | 0402   | |
+| 6  | R7  | 10kohm,5%  | NC | NC | NC | 10kohm,5%  | 0402   | |
+| 7  | R14 | 22ohm,5%   | NC | 22ohm,5%   | 22ohm,5%   | 22ohm,5%   | 0402   | |
+| 8  | R9  | 10kohm,5%  | NC | 10kohm,5%  | 10kohm,5%  | 10kohm,5%  | 0402   | BOOT0 |
+| 10 | R22 | NC | 10kohm,5%  | NC | NC | NC | 0402   | BOOT0 |
+| 11 | R23 | NC | 68kohm,5%  | NC | NC | NC | 0402   | |
+| 12 | R8  | NC | 33kohm,5%  | NC | NC | NC | 0402   | |
+| 13 | R21 | NC | 22ohm,5%   | NC | NC | NC | 0402   | |
+| 15 | Y1  | 8MHz | 8MHz | 24MHz | 8MHz | 8MHz | 3225   | |
+| 16 | R24 | 0ohm,5% | 0ohm,5%   | NC | 0ohm,5% | 0ohm,5% | 0402   | |
 
 # 固件编译
 

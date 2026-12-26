@@ -1,0 +1,6 @@
+common:
+    sources:
+        board:
+            - ../DAPLink-HC32F460/source/board/hc32f460je.c
+        family:
+            - ../DAPLink-HC32F460/source/family/xhsc/hc32f460je/target.c

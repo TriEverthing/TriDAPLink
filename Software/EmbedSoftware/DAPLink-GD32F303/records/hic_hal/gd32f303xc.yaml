@@ -1,0 +1,47 @@
+common:
+    target:
+        - Cortex-M4
+    core:
+        - Cortex-M4
+    macros:
+        - INTERFACE_GD32G32XC
+        - GD32F30X_HD
+        - DAPLINK_HIC_ID=0x97960303  # DAPLINK_HIC_ID_GD32G32XC
+        - __packed=__packed          # Prevent redefinition of __packed with ARMCC
+        - DAPLINK_NO_ASSERT_FILENAMES
+        - OS_CLOCK=144000000         #144MHz
+    includes:
+        - ../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303
+        - ../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303/cmsis
+    sources:
+        hic_hal:
+            - ../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303
+            - ../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303/cmsis
+
+tool_specific:
+    uvision:
+        misc:
+            ld_flags:
+                - --predefine="-I../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303"
+        sources:
+            hic_hal:
+                - ../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303/armcc
+    armcc:
+        misc:
+            asm_flags:
+                - --no_unaligned_access
+            c_flags:
+                - --no_unaligned_access
+        sources:
+            hic_hal:
+                - ../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303/armcc
+    armclang:
+        sources:
+            hic_hal:
+                - ../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303/armcc
+    gcc_arm:
+        linker_file:
+            - ../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303/gcc/gd32f303xc.ld
+        sources:
+            hic_hal:
+                - ../DAPLink-GD32F303/source/hic_hal/gd32/gd32f303/gcc

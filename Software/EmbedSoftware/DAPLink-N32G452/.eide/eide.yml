@@ -5,12 +5,12 @@ deviceName: null
 packDir: null
 srcDirs:
   - source
-  - ../../XHSC/HC32-DAPLink/DAPLink/source/cmsis-core
-  - ../../XHSC/HC32-DAPLink/DAPLink/source/daplink
-  - ../../XHSC/HC32-DAPLink/DAPLink/source/usb
-  - ../../XHSC/HC32-DAPLink/DAPLink/source/rtos_none
-  - ../../XHSC/HC32-DAPLink/DAPLink/source/rtos2
-  - ../../XHSC/HC32-DAPLink/DAPLink/source/target
+  - ../DAPLink/source/cmsis-core
+  - ../DAPLink/source/daplink
+  - ../DAPLink/source/usb
+  - ../DAPLink/source/rtos_none
+  - ../DAPLink/source/rtos2
+  - ../DAPLink/source/target
 virtualFolder:
   name: <virtual_root>
   files: []
