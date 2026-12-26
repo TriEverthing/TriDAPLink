@@ -6,7 +6,7 @@
 
 &emsp;&emsp;2026-12-18移植到PY32F403C1DT芯片上，PY32F403C1DT并不完全兼容更新硬件设计，在36Pin上增加了跳线电阻。这可芯片比F103性能强，接近F460但是成本低了不少。
 
-![PCB 3d图](./Images/DAPLink-HC32F460JETA-1v0.png)
+![PCB 3d图](./Images/DAPLink-HC32F460F460JETA-1v0.png)
 
 # 项目结构
 
@@ -17,7 +17,7 @@ HC32-DAPLink/
 ├── Software/
 │   └── EmbedSoftware/
 │       └── DAPLink/            # ARMmbed_DAPLink源码
-│       └── DAPLink-HC32F460/   # HC32F460移植源文件，EIDE项目
+│       └── DAPLink-HC32F460F460/   # HC32F460移植源文件，EIDE项目
 │       └── DAPLink-PY32F403/   # PY32F403移植源文件，EIDE项目
 │       └── DAPLink-N32G452/    # N32G452移植源文件，EIDE项目
 │       └── DAPLink-GD32F303/   # GD32F303移植源文件，EIDE项目
@@ -55,7 +55,7 @@ HC32-DAPLink/
 
 # 固件编译
 
-&emsp;&emsp;DAPLink-HC32目录下有一个EIDE项目，在VsCode中配置好EIDE插件打开就能编译。bootloader和interface通过Switch Target选择，在EIDE选择不同的target就能生成不同的固件。
+&emsp;&emsp;DAPLink-HC32F460目录下有一个EIDE项目，在VsCode中配置好EIDE插件打开就能编译。bootloader和interface通过Switch Target选择，在EIDE选择不同的target就能生成不同的固件。
 
 ![EIDE Switch Target](./Images/eide-switchtarget-daplink.png)
 
@@ -70,15 +70,15 @@ HC32-DAPLink/
 ``` yaml
 hc32f460xe_bl:
     - *module_bl
-    - ../DAPLink-HC32/records/hic_hal/hc32f460xe.yaml
-    - ../DAPLink-HC32/records/board/hc32f460xe_bl.yaml
+    - ../DAPLink-HC32F460/records/hic_hal/hc32f460xe.yaml
+    - ../DAPLink-HC32F460/records/board/hc32f460xe_bl.yaml
 
 hc32f460xe_if:
     - *module_if
     - records/rtos/rtos-cm4.yaml
     - records/usb/usb-hid.yaml
-    - ../DAPLink-HC32/records/hic_hal/hc32f460xe.yaml
-    - ../DAPLink-HC32/records/board/hc32f460je.yaml
+    - ../DAPLink-HC32F460/records/hic_hal/hc32f460xe.yaml
+    - ../DAPLink-HC32F460/records/board/hc32f460je.yaml
 ```
 
 &emsp;&emsp;PY32F403项目增加下面内容：
@@ -95,6 +95,38 @@ py32f403xxx_if:
     - records/usb/usb-hid.yaml
     - ../DAPLink-PY32F403/records/hic_hal/py32f403xxd.yaml
     - ../DAPLink-PY32F403/records/board/py32f403xxx.yaml
+```
+
+&emsp;&emsp;N32G452项目增加下面内容：
+
+``` yaml
+n32g452xc_bl:
+    - *module_bl
+    - ../../../Nationstech/DAPLink-N32G452/records/hic_hal/n32g452xc.yaml
+    - ../../../Nationstech/DAPLink-N32G452/records/board/n32g452xx_bl.yaml
+
+n32g452xc_if:
+    - *module_if
+    - records/rtos/rtos-cm4.yaml
+    - records/usb/usb-hid.yaml
+    - ../../../Nationstech/DAPLink-N32G452/records/hic_hal/n32g452xc.yaml
+    - ../../../Nationstech/DAPLink-N32G452/records/board/n32g452xx.yaml
+```
+
+&emsp;&emsp;GD32F303项目增加下面内容：
+
+``` yaml
+gd32f303xc_bl:
+    - *module_bl
+    - ../../../Gigadevice/DAPLink-GD32F303/records/hic_hal/gd32f303xc.yaml
+    - ../../../Gigadevice/DAPLink-GD32F303/records/board/gd32f303xx_bl.yaml
+
+gd32f303xc_if:
+    - *module_if
+    - records/rtos/rtos-cm4.yaml
+    - records/usb/usb-hid.yaml
+    - ../../../Gigadevice/DAPLink-GD32F303/records/hic_hal/gd32f303xc.yaml
+    - ../../../Gigadevice/DAPLink-GD32F303/records/board/gd32f303xx.yaml
 ```
 
 &emsp;&emsp;修改DAPLink/source/hic_hal/device.h文件：
@@ -124,6 +156,12 @@ py32f403xxx_if:
 #include "nrf52820.h"
 #elif defined (INTERFACE_HC32F460XE)
 #include "hc32f4xx.h"
+#elif defined (INTERFACE_PY32F403XXD)
+#include "py32f4xx.h"
+#elif defined (INTERFACE_N32G452XC)
+#include "n32g45x.h"
+#elif defined (INTERFACE_GD32G32XC)
+#include "gd32f30x.h"
 #else
 #error "CMSIS core headers needed"
 #endif
